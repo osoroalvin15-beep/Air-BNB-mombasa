@@ -19,6 +19,10 @@ type Step = "start" | "pay";
 
 const PAYBILL = process.env.NEXT_PUBLIC_PAYBILL || "";
 const PAYBILL_NAME = process.env.NEXT_PUBLIC_PAYBILL_NAME || "";
+// Pochi la Biashara: guests send money to a phone number (no account number).
+const POCHI = process.env.NEXT_PUBLIC_POCHI_NUMBER || "";
+const POCHI_NAME = process.env.NEXT_PUBLIC_POCHI_NAME || "";
+const IS_POCHI = Boolean(POCHI);
 
 const PaybillModal: FC<PaybillModalProps> = ({
   isOpen,
@@ -100,24 +104,51 @@ const PaybillModal: FC<PaybillModalProps> = ({
           <span className="text-xl">KSh {totalPrice.toLocaleString("en-KE")}</span>
         </div>
         <p className="text-sm text-dark-gray">
-          Tap continue to get the Paybill number and your booking reference.
+          {IS_POCHI
+            ? "Tap continue to get the Pochi la Biashara number and your booking reference."
+            : "Tap continue to get the Paybill number and your booking reference."}
         </p>
         {error && <p className="text-sm text-red-500">{error}</p>}
       </div>
     ) : (
       <div className="p-5 flex flex-col gap-3">
-        <p className="text-sm text-dark-gray">
-          On your phone open <b>M-Pesa → Lipa na M-Pesa → Paybill</b> and enter:
-        </p>
-        <div className="rounded-md border border-border-gray px-4">
-          {row("Business no.", PAYBILL)}
-          {row("Account no.", reference)}
-          {row("Amount", `KSh ${amount.toLocaleString("en-KE")}`)}
-        </div>
-        {PAYBILL_NAME && (
-          <p className="text-xs text-dark-gray">
-            The name shown before you pay should be {PAYBILL_NAME}.
-          </p>
+        {IS_POCHI ? (
+          <>
+            <p className="text-sm text-dark-gray">
+              On your phone open <b>M-Pesa → Pochi la Biashara</b> (or{" "}
+              <b>Send Money</b>) and send to:
+            </p>
+            <div className="rounded-md border border-border-gray px-4">
+              {row("Pochi number", POCHI)}
+              {row("Amount", `KSh ${amount.toLocaleString("en-KE")}`)}
+              {row("Booking ref.", reference)}
+            </div>
+            {POCHI_NAME && (
+              <p className="text-xs text-dark-gray">
+                The name shown before you send should be {POCHI_NAME}.
+              </p>
+            )}
+            <p className="text-xs text-dark-gray">
+              Pochi has no account number, so keep your booking ref. in case the host
+              asks for it.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="text-sm text-dark-gray">
+              On your phone open <b>M-Pesa → Lipa na M-Pesa → Paybill</b> and enter:
+            </p>
+            <div className="rounded-md border border-border-gray px-4">
+              {row("Business no.", PAYBILL)}
+              {row("Account no.", reference)}
+              {row("Amount", `KSh ${amount.toLocaleString("en-KE")}`)}
+            </div>
+            {PAYBILL_NAME && (
+              <p className="text-xs text-dark-gray">
+                The name shown before you pay should be {PAYBILL_NAME}.
+              </p>
+            )}
+          </>
         )}
         <label className="flex flex-col gap-2 text-sm font-medium mt-2">
           After paying, type the code from the M-Pesa SMS
@@ -138,7 +169,7 @@ const PaybillModal: FC<PaybillModalProps> = ({
     <Modal
       isOpen={isOpen}
       close={close}
-      label="Pay with M-Pesa Paybill"
+      label={IS_POCHI ? "Pay with M-Pesa Pochi" : "Pay with M-Pesa Paybill"}
       body={body}
       buttonLabel={step === "start" ? "Continue" : "I have paid, book my stay"}
       buttonLoading={loading}

@@ -28,6 +28,10 @@ services:
         sync: false
       - key: NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
         sync: false
+      - key: NEXT_PUBLIC_POCHI_NUMBER
+        sync: false
+      - key: NEXT_PUBLIC_POCHI_NAME
+        sync: false
       - key: NEXT_PUBLIC_PAYBILL
         sync: false
       - key: NEXT_PUBLIC_PAYBILL_NAME

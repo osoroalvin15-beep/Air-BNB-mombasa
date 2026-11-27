@@ -92,7 +92,7 @@ const ListingClient: FC<ListingClientProps> = ({
           disabledDates={disabledDates}
         />
       </div>
-      {process.env.NEXT_PUBLIC_PAYBILL ? (
+      {process.env.NEXT_PUBLIC_POCHI_NUMBER || process.env.NEXT_PUBLIC_PAYBILL ? (
         <PaybillModal
           isOpen={payOpen}
           close={() => setPayOpen(false)}
