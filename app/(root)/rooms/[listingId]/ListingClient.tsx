@@ -10,6 +10,7 @@ import useLoginModal from "@/app/hooks/useLoginModal";
 import React, { FC, useCallback, useEffect, useMemo, useState } from "react";
 import { categories } from "@/app/components/navbar/categories/CategoriesContainer";
 import MpesaModal from "@/app/components/modals/MpesaModal";
+import PaybillModal from "@/app/components/modals/PaybillModal";
 
 const initialRange = {
   startDate: new Date(),
@@ -91,14 +92,25 @@ const ListingClient: FC<ListingClientProps> = ({
           disabledDates={disabledDates}
         />
       </div>
-      <MpesaModal
-        isOpen={payOpen}
-        close={() => setPayOpen(false)}
-        listingId={listing.id}
-        startDate={dateRange.startDate}
-        endDate={dateRange.endDate}
-        totalPrice={totalPrice}
-      />
+      {process.env.NEXT_PUBLIC_PAYBILL ? (
+        <PaybillModal
+          isOpen={payOpen}
+          close={() => setPayOpen(false)}
+          listingId={listing.id}
+          startDate={dateRange.startDate}
+          endDate={dateRange.endDate}
+          totalPrice={totalPrice}
+        />
+      ) : (
+        <MpesaModal
+          isOpen={payOpen}
+          close={() => setPayOpen(false)}
+          listingId={listing.id}
+          startDate={dateRange.startDate}
+          endDate={dateRange.endDate}
+          totalPrice={totalPrice}
+        />
+      )}
     </ClientOnly>
   );
 };

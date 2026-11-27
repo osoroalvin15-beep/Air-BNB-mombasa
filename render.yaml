@@ -28,6 +28,10 @@ services:
         sync: false
       - key: NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
         sync: false
+      - key: NEXT_PUBLIC_PAYBILL
+        sync: false
+      - key: NEXT_PUBLIC_PAYBILL_NAME
+        sync: false
       - key: MPESA_ENV
         value: sandbox
       - key: MPESA_CONSUMER_KEY

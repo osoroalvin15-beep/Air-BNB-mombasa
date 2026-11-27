@@ -11,9 +11,9 @@ const ReservationSuccessPage = () => {
   return (
     <div className="min-h-screen flex flex-col justify-center items-center bg-green-50 p-6">
       <h1 className="text-3xl font-bold text-green-700 mb-4">
-        Payment Successful!
+        Booking Received!
       </h1>
-      <p className="mb-2">Thank you for your reservation.</p>
+      <p className="mb-2">Thank you! Your dates are held. The host will confirm your payment shortly.</p>
       {receipt && (
         <p className="text-sm text-gray-600">
           M-Pesa receipt: <code>{receipt}</code>
