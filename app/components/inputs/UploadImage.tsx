@@ -24,7 +24,7 @@ const UploadImage: React.FC<UploadImageProps> = ({ value, onChange }) => {
   return (
     <CldUploadWidget
       onUpload={handleUpload}
-      uploadPreset="ubwtuubf"
+      uploadPreset={process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "ubwtuubf"}
       options={{
         maxFiles: 1,
       }}
